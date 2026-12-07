@@ -1,0 +1,18 @@
+# docker-compose.yml
+services:
+  db:
+    image: postgres:16
+    container_name: w4s_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: w4s_db
+      POSTGRES_USER: w4s_user
+      POSTGRES_PASSWORD: w4s_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+
